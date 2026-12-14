@@ -287,3 +287,44 @@ button {
     height: 100%;
   }
 }
+/* Technical Term Tooltip (?) */
+.info-tip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  margin-left: 4px;
+  border-radius: 50%;
+  background: var(--surface-light);
+  color: #38bdf8;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: help;
+  vertical-align: super;
+  line-height: 1;
+}
+
+.info-tip:hover::after,
+.info-tip:focus::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: 135%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #020617;
+  color: #f8fafc;
+  border: 1px solid #38bdf8;
+  font-size: 0.74rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+  z-index: 9999;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}

@@ -201,10 +201,13 @@ function renderWeatherUI() {
 }
 
 async function syncHKOWeather() {
+  const btn = document.getElementById("syncWeatherBtn");
   if (!navigator.onLine) {
+    if (btn) btn.textContent = "Cached";
     renderWeatherUI();
     return;
   }
+  if (btn) btn.textContent = "Syncing...";
   try {
     const [wRes, warnRes] = await Promise.all([
       fetch("https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=en"),
@@ -212,15 +215,18 @@ async function syncHKOWeather() {
     ]);
     const wJson = await wRes.json();
     const warnJson = await warnRes.json();
-    if (wJson.offline) return;
+    if (wJson.offline) {
+      if (btn) btn.textContent = "Cached";
+      return;
+    }
 
     const skTempObj = (wJson.temperature?.data || []).find((d) => d.place === "Sai Kung");
     const temp = skTempObj ? skTempObj.value : currentWeather?.temperature_c ?? 24;
     const hum = wJson.humidity?.data?.[0]?.value ?? 75;
     const uv = wJson.uvindex?.data?.[0]?.value ?? 0;
     const warnings =
-      warnJson && !warnJson.offline
-        ? Object.entries(warnJson).map(([code, info]) => ({ code, name: info.name }))
+      warnJson && !warnJson.offline && typeof warnJson === "object"
+        ? Object.entries(warnJson).map(([code, info]) => ({ code, name: info?.name || code }))
         : [];
 
     currentWeather = {
@@ -233,9 +239,17 @@ async function syncHKOWeather() {
     };
     await window.TrailDB.saveWeather(currentWeather);
     renderWeatherUI();
+    if (btn) {
+      btn.textContent = "Synced ✓";
+      setTimeout(() => (btn.textContent = "Sync HKO"), 2000);
+    }
   } catch (err) {
     console.warn("Using cached weather due to network error:", err);
     renderWeatherUI();
+    if (btn) {
+      btn.textContent = "Cached";
+      setTimeout(() => (btn.textContent = "Sync HKO"), 2000);
+    }
   }
 }
 
@@ -257,7 +271,9 @@ function initMap() {
     drawnTrails.add(edge.trail_id);
     const latLngs = edge.coordinates_3d.map((pt) => [pt[1], pt[0]]);
     L.polyline(latLngs, { color: "#64748b", weight: 3, opacity: 0.65 })
-      .bindPopup(`<strong>${edge.name_en}</strong><br/>Difficulty: ${edge.difficulty_en}<br/>Slope: ${edge.avg_slope_pct}%`)
+      .bindPopup(
+        `<strong>${edge.name_en}</strong><br/>Difficulty: ${edge.difficulty_en}<br/>Slope: ${edge.avg_slope_pct}%`
+      )
       .addTo(baseLayerGroup);
   }
 
@@ -277,26 +293,13 @@ function initMap() {
 
 // 8. UI Helpers & Event Handlers
 function getNormalizedProfile() {
-  const rawD = parseFloat(document.getElementById("wDist").value);
-  const rawM = parseFloat(document.getElementById("wMets").value);
-  const rawR = parseFloat(document.getElementById("wRisk").value);
-  const sum = rawD + rawM + rawR;
-
-  const wDist = rawD / sum;
-  const wMets = rawM / sum;
-  const wRisk = rawR / sum;
-
-  document.getElementById("wDistVal").textContent = wDist.toFixed(2);
-  document.getElementById("wMetsVal").textContent = wMets.toFixed(2);
-  document.getElementById("wRiskVal").textContent = wRisk.toFixed(2);
-
   return {
     age: parseInt(document.getElementById("userAge").value, 10) || 30,
     weightKg: parseFloat(document.getElementById("userWeight").value) || 65,
     fitness: document.getElementById("userFitness").value,
-    wDist,
-    wMets,
-    wRisk
+    wDist: 0.35,
+    wMets: 0.35,
+    wRisk: 0.30
   };
 }
 
@@ -368,7 +371,7 @@ async function handleRouteCalculation() {
 
   const avgMets = metsSum / pathEdges.length;
   const avgRisk = riskSum / pathEdges.length;
-  const estKcal = (avgMets * 3.5 * profile.weightKg) / 200.0 * totalTimeMin;
+  const estKcal = ((avgMets * 3.5 * profile.weightKg) / 200.0) * totalTimeMin;
 
   document.getElementById("resDist").textContent = `${(totalDistM / 1000).toFixed(2)} km`;
   document.getElementById("resTime").textContent = `${Math.round(totalTimeMin)} min`;
@@ -464,7 +467,6 @@ async function initApp() {
   }
 
   initMap();
-  getNormalizedProfile();
 
   // Bind Event Listeners
   startSelect.addEventListener("change", (e) => populateGoalDropdown(e.target.value));
@@ -476,9 +478,6 @@ async function initApp() {
     if (!document.getElementById("resultCard").classList.contains("hidden")) {
       handleRouteCalculation();
     }
-  });
-  ["wDist", "wMets", "wRisk"].forEach((id) => {
-    document.getElementById(id).addEventListener("input", getNormalizedProfile);
   });
 }
 

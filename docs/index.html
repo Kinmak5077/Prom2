@@ -25,13 +25,22 @@
       <!-- Weather Status Card -->
       <section class="card">
         <div class="card-header">
-          <h2>Weather & Risk Status</h2>
+          <h2>
+            Weather & Risk Status
+            <span class="info-tip" tabindex="0" data-tip="HKO (Hong Kong Observatory): Official government meteorological open data for Sai Kung temperature, humidity, UV, and severe weather warnings.">?</span>
+          </h2>
           <button id="syncWeatherBtn" class="btn-small" type="button">Sync HKO</button>
         </div>
         <div id="weatherSummary" class="weather-grid">
           <div class="metric"><span class="label">Temp</span><strong id="wTemp">--°C</strong></div>
           <div class="metric"><span class="label">Humidity</span><strong id="wHum">--%</strong></div>
-          <div class="metric"><span class="label">UV Index</span><strong id="wUv">--</strong></div>
+          <div class="metric">
+            <span class="label">
+              UV Index
+              <span class="info-tip" tabindex="0" data-tip="Ultraviolet Index (0–11+): Measures solar radiation intensity. Values ≥ 8 indicate very high sunburn and heatstroke risk.">?</span>
+            </span>
+            <strong id="wUv">--</strong>
+          </div>
         </div>
         <div class="field-group">
           <label for="weatherMode">Weather Simulation Mode (Testing / Viva)</label>
@@ -69,27 +78,15 @@
         </div>
 
         <div class="field-group">
-          <label for="userFitness">Fitness Level</label>
+          <label for="userFitness">
+            Fitness Level
+            <span class="info-tip" tabindex="0" data-tip="METs (Metabolic Equivalent of Task): Measures physical exertion relative to resting (1 MET). Hiking typically ranges from 4 to 9+ METs depending on slope steepness.">?</span>
+          </label>
           <select id="userFitness">
             <option value="beginner">Beginner (Safe METs ≤ 5.5)</option>
             <option value="intermediate" selected>Intermediate (Safe METs ≤ 7.5)</option>
             <option value="advanced">Advanced (Safe METs ≤ 9.5)</option>
           </select>
-        </div>
-
-        <div class="sliders">
-          <div class="slider-row">
-            <label for="wDist">Distance Weight: <span id="wDistVal">0.33</span></label>
-            <input id="wDist" type="range" min="0.1" max="1.0" step="0.05" value="0.35" />
-          </div>
-          <div class="slider-row">
-            <label for="wMets">Ergonomic (METs) Weight: <span id="wMetsVal">0.33</span></label>
-            <input id="wMets" type="range" min="0.1" max="1.0" step="0.05" value="0.35" />
-          </div>
-          <div class="slider-row">
-            <label for="wRisk">Safety / Weather Weight: <span id="wRiskVal">0.34</span></label>
-            <input id="wRisk" type="range" min="0.1" max="1.0" step="0.05" value="0.30" />
-          </div>
         </div>
 
         <div class="btn-row">
@@ -104,10 +101,28 @@
         <div class="result-grid">
           <div class="metric"><span class="label">Distance</span><strong id="resDist">-- km</strong></div>
           <div class="metric"><span class="label">Est. Time</span><strong id="resTime">-- min</strong></div>
-          <div class="metric"><span class="label">Avg METs</span><strong id="resMets">--</strong></div>
+          <div class="metric">
+            <span class="label">
+              Avg METs
+              <span class="info-tip" tabindex="0" data-tip="Average Metabolic Equivalent of Task across the route, calculated using the ACSM walking equation based on trail slope and personalized speed.">?</span>
+            </span>
+            <strong id="resMets">--</strong>
+          </div>
           <div class="metric"><span class="label">Est. Energy</span><strong id="resKcal">-- kcal</strong></div>
-          <div class="metric"><span class="label">Risk Score</span><strong id="resRisk">--</strong></div>
-          <div class="metric"><span class="label">Latency</span><strong id="resLatency">-- ms</strong></div>
+          <div class="metric">
+            <span class="label">
+              Risk Score
+              <span class="info-tip" tabindex="0" data-tip="Composite environmental hazard score (0%–100%) combining heat stress, UV exposure, active HKO warnings, and steep slope slip risk.">?</span>
+            </span>
+            <strong id="resRisk">--</strong>
+          </div>
+          <div class="metric">
+            <span class="label">
+              Latency
+              <span class="info-tip" tabindex="0" data-tip="Client-side Weighted A* pathfinding computation time in milliseconds (Target: < 2000 ms).">?</span>
+            </span>
+            <strong id="resLatency">-- ms</strong>
+          </div>
         </div>
         <ol id="segmentList" class="segment-list"></ol>
       </section>
