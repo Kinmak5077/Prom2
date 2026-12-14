@@ -1,4 +1,4 @@
-const CACHE_NAME = "smart-trail-radar-v2";
+const CACHE_NAME = "smart-trail-radar-v3";
 const TILE_CACHE_NAME = "saikung-map-tiles-v1";
 
 const APP_SHELL_ASSETS = [
