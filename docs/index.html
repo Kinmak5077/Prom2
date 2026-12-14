@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10b981" />
+  <title>Smart Trail Radar – Sai Kung</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <h1>Smart Trail Radar</h1>
+      <span class="subtitle">Sai Kung Offline-First Ergonomic Routing</span>
+    </div>
+    <div id="networkBadge" class="badge online">Online</div>
+  </header>
+
+  <div id="alertBanner" class="alert-banner hidden"></div>
+
+  <main class="layout">
+    <aside class="control-panel">
+      <!-- Weather Status Card -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Weather & Risk Status</h2>
+          <button id="syncWeatherBtn" class="btn-small" type="button">Sync HKO</button>
+        </div>
+        <div id="weatherSummary" class="weather-grid">
+          <div class="metric"><span class="label">Temp</span><strong id="wTemp">--°C</strong></div>
+          <div class="metric"><span class="label">Humidity</span><strong id="wHum">--%</strong></div>
+          <div class="metric"><span class="label">UV Index</span><strong id="wUv">--</strong></div>
+        </div>
+        <div class="field-group">
+          <label for="weatherMode">Weather Simulation Mode (Testing / Viva)</label>
+          <select id="weatherMode">
+            <option value="live">Live / Cached HKO Data</option>
+            <option value="extreme_heat">Simulate: Extreme Heat (34°C, WHOT)</option>
+            <option value="rainstorm">Simulate: Amber Rainstorm & Slip (WRAIN)</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Route & User Profile Card -->
+      <section class="card">
+        <h2>Personalized Route Planner</h2>
+
+        <div class="field-group">
+          <label for="startNode">Start Trailhead</label>
+          <select id="startNode"></select>
+        </div>
+
+        <div class="field-group">
+          <label for="goalNode">Destination (Reachable)</label>
+          <select id="goalNode"></select>
+        </div>
+
+        <div class="row-2">
+          <div class="field-group">
+            <label for="userAge">Age</label>
+            <input id="userAge" type="number" min="15" max="85" value="30" />
+          </div>
+          <div class="field-group">
+            <label for="userWeight">Weight (kg)</label>
+            <input id="userWeight" type="number" min="35" max="150" value="65" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="userFitness">Fitness Level</label>
+          <select id="userFitness">
+            <option value="beginner">Beginner (Safe METs ≤ 5.5)</option>
+            <option value="intermediate" selected>Intermediate (Safe METs ≤ 7.5)</option>
+            <option value="advanced">Advanced (Safe METs ≤ 9.5)</option>
+          </select>
+        </div>
+
+        <div class="sliders">
+          <div class="slider-row">
+            <label for="wDist">Distance Weight: <span id="wDistVal">0.33</span></label>
+            <input id="wDist" type="range" min="0.1" max="1.0" step="0.05" value="0.35" />
+          </div>
+          <div class="slider-row">
+            <label for="wMets">Ergonomic (METs) Weight: <span id="wMetsVal">0.33</span></label>
+            <input id="wMets" type="range" min="0.1" max="1.0" step="0.05" value="0.35" />
+          </div>
+          <div class="slider-row">
+            <label for="wRisk">Safety / Weather Weight: <span id="wRiskVal">0.34</span></label>
+            <input id="wRisk" type="range" min="0.1" max="1.0" step="0.05" value="0.30" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="routeBtn" class="btn-primary" type="button">Find Optimal Route</button>
+          <button id="gpsBtn" class="btn-secondary" type="button">Track GPS</button>
+        </div>
+      </section>
+
+      <!-- Route Results Card -->
+      <section id="resultCard" class="card hidden">
+        <h2>Recommended Route Analysis</h2>
+        <div class="result-grid">
+          <div class="metric"><span class="label">Distance</span><strong id="resDist">-- km</strong></div>
+          <div class="metric"><span class="label">Est. Time</span><strong id="resTime">-- min</strong></div>
+          <div class="metric"><span class="label">Avg METs</span><strong id="resMets">--</strong></div>
+          <div class="metric"><span class="label">Est. Energy</span><strong id="resKcal">-- kcal</strong></div>
+          <div class="metric"><span class="label">Risk Score</span><strong id="resRisk">--</strong></div>
+          <div class="metric"><span class="label">Latency</span><strong id="resLatency">-- ms</strong></div>
+        </div>
+        <ol id="segmentList" class="segment-list"></ol>
+      </section>
+
+      <footer class="disclaimer">
+        <strong>Privacy & Safety Notice:</strong> Personal biometrics are stored locally via IndexedDB only (PDPO/GDPR compliant). Route suggestions are advisory and exclude restricted conservation zones. Always verify local trail conditions.
+      </footer>
+    </aside>
+
+    <section class="map-container">
+      <div id="map"></div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="./db.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

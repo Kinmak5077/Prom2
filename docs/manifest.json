@@ -1,0 +1,22 @@
+{
+  "name": "Smart Trail Radar - Sai Kung",
+  "short_name": "TrailRadar",
+  "description": "Offline-first personalized trail recommendation and extreme weather risk prediction system for Sai Kung District.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#10b981",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='32' fill='%2310b981'/><path d='M32 144 L80 64 L112 112 L136 80 L160 144 Z' fill='%23ffffff'/></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='64' fill='%2310b981'/><path d='M85 384 L213 170 L298 298 L362 213 L426 384 Z' fill='%23ffffff'/></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

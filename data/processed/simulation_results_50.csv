@@ -1,0 +1,51 @@
+sim_id,start_node,goal_node,age,fitness,weather_scenario,segments_count,total_dist_km,est_time_min,avg_mets,avg_risk_score,composite_cost,latency_ms
+1,Pak Tam Au,Sai Kung Man Yee Road,67,beginner,Extreme_Heat,4,28.52,593.2,3.42,1.0,51.004,0.156
+2,Pak Tam Au,Pak Tam Chung,47,advanced,Cool_Clear,2,24.43,291.3,4.85,0.082,25.588,0.0812
+3,Sai Kung Sai Wan Road,Tai Shui Tseng,32,advanced,Rainstorm_Slip,4,24.99,318.3,5.72,0.356,35.402,0.0799
+4,Yung Shue O,Hoi Ha Village,64,beginner,Rainstorm_Slip,2,11.43,235.3,3.56,0.301,14.876,0.0216
+5,Tate's Cairn,Sheung Yiu,25,beginner,Rainstorm_Slip,5,47.34,813.1,3.87,0.273,54.715,0.1024
+6,Sai Kung Sai Wan Road,Biu Tsim Kok,49,advanced,Cool_Clear,6,42.98,524.4,4.95,0.082,44.081,0.1219
+7,N20,Pak Tam Au,32,advanced,Cool_Clear,3,24.72,295.7,4.76,0.082,25.733,0.0546
+8,Pak Tam Road Yee Ting,Sai Kung Man Yee Road,26,beginner,Rainstorm_Slip,5,30.46,529.5,4.1,0.296,33.809,0.0975
+9,N20,Pak Tam Road Yee Ting,33,intermediate,Extreme_Heat,4,26.66,366.3,4.33,1.0,41.026,0.0717
+10,Sai Kung Man Yee Road,Pak Tam Au,66,advanced,Warm_Humid,4,28.52,412.2,4.47,0.496,46.295,0.056
+11,Pak Tam Chung,Kei Ling Ha,40,advanced,Cool_Clear,3,33.57,409.9,5.31,0.082,35.642,0.0738
+12,Long Ke,Tate's Cairn,33,beginner,Extreme_Heat,3,36.31,652.2,4.14,1.0,79.14,0.1093
+13,Tai Shui Tseng,Pak Tam Chung,36,beginner,Warm_Humid,4,42.22,737.2,3.96,0.496,55.273,0.0704
+14,Biu Tsim Kok,Tai Shui Tseng,45,advanced,Extreme_Heat,6,53.56,645.7,5.01,1.0,102.235,0.1063
+15,Pak Tam Au,Tate's Cairn,27,beginner,Warm_Humid,2,21.97,400.5,4.2,0.496,28.613,0.0771
+16,Pak Tam Road Yee Ting,Tai Shui Tseng,44,intermediate,Rainstorm_Slip,3,19.73,293.1,5.25,0.362,25.892,0.0591
+17,Sai Kung Sai Wan Road,Long Ke,66,advanced,Cool_Clear,3,21.54,318.7,4.85,0.082,21.44,0.0634
+18,Tate's Cairn,N20,38,beginner,Rainstorm_Slip,5,46.69,801.6,3.75,0.246,61.482,0.088
+19,Long Ke,Biu Tsim Kok,68,advanced,Warm_Humid,3,21.44,297.2,3.89,0.496,32.476,0.0742
+20,Shui Long Wo,Pak Tam Chung,32,advanced,Warm_Humid,4,34.18,414.8,5.25,0.496,56.498,0.0683
+21,Hoi Ha Village,Yung Shue O,40,advanced,Rainstorm_Slip,2,11.43,139.9,5.37,0.301,14.807,0.0192
+22,Kei Ling Ha,Biu Tsim Kok,23,beginner,Warm_Humid,5,44.91,771.3,3.74,0.496,50.552,0.1034
+23,Shui Long Wo,Tate's Cairn,68,beginner,Warm_Humid,2,13.45,297.5,3.51,0.496,19.292,0.0462
+24,Long Ke,Biu Tsim Kok,58,advanced,Rainstorm_Slip,3,21.44,270.6,4.17,0.159,23.035,0.0753
+25,Hap Mun Bay,Kiu Tsui Pier,39,advanced,Rainstorm_Slip,2,2.57,33.7,5.36,0.329,3.373,0.0192
+26,Shui Long Wo,Sai Kung Man Yee Road,27,intermediate,Warm_Humid,6,38.28,538.4,4.78,0.496,58.426,0.1025
+27,Pak Tam Chung,Tate's Cairn,34,advanced,Cool_Clear,4,46.4,571.2,5.37,0.082,47.775,0.1024
+28,Sai Kung Sai Wan Road,Sheung Yiu,24,intermediate,Warm_Humid,5,32.57,447.9,4.75,0.496,48.097,0.0964
+29,Tai Shui Tseng,Biu Tsim Kok,50,beginner,Rainstorm_Slip,6,53.56,961.5,3.68,0.243,65.009,0.114
+30,Biu Tsim Kok,Tate's Cairn,49,intermediate,Cool_Clear,6,57.75,829.0,4.37,0.082,54.389,0.1063
+31,Biu Tsim Kok,Pak Tam Au,41,advanced,Cool_Clear,4,35.78,419.2,4.71,0.082,37.7,0.0532
+32,Biu Tsim Kok,Tate's Cairn,37,beginner,Rainstorm_Slip,6,57.75,1003.1,3.79,0.235,62.814,0.1048
+33,Pak Tam Au,Shui Long Wo,61,beginner,Cool_Clear,2,9.75,206.7,3.89,0.082,9.329,0.0475
+34,Sai Kung Man Yee Road,N20,51,intermediate,Rainstorm_Slip,3,4.38,64.6,4.24,0.239,5.117,0.0385
+35,N20,Tate's Cairn,44,beginner,Extreme_Heat,5,46.69,825.6,3.85,1.0,74.796,0.1087
+36,Shui Long Wo,Tate's Cairn,32,beginner,Extreme_Heat,2,13.45,242.8,4.08,1.0,31.424,0.0522
+37,Pak Tam Road Yee Ting,Tate's Cairn,40,advanced,Cool_Clear,3,23.91,306.9,5.87,0.082,26.169,0.0592
+38,Sai Kung Man Yee Road,Pak Tam Chung,52,beginner,Cool_Clear,2,4.09,76.7,3.77,0.082,4.02,0.0216
+39,Pak Tam Chung,Shui Long Wo,27,intermediate,Warm_Humid,4,34.18,480.7,4.86,0.496,46.563,0.0991
+40,Shui Long Wo,Biu Tsim Kok,36,intermediate,Warm_Humid,6,45.53,625.7,4.48,0.496,61.895,0.1062
+41,Sheung Yiu,Biu Tsim Kok,61,advanced,Extreme_Heat,3,12.28,160.8,4.19,1.0,24.61,0.0555
+42,Sai Kung Sai Wan Road,Long Ke,59,intermediate,Cool_Clear,3,21.54,343.4,4.57,0.082,21.486,0.0632
+43,Tate's Cairn,Biu Tsim Kok,35,beginner,Extreme_Heat,6,57.75,982.9,3.73,1.0,114.661,0.1111
+44,Kei Ling Ha,Sai Kung Man Yee Road,61,advanced,Cool_Clear,5,37.66,528.3,4.79,0.082,38.48,0.1049
+45,Pak Tam Au,Sheung Yiu,36,beginner,Cool_Clear,3,25.37,428.0,3.77,0.082,23.244,0.0885
+46,Kei Ling Ha,Long Ke,33,advanced,Extreme_Heat,2,23.47,294.0,5.56,1.0,43.751,0.0661
+47,Shui Long Wo,Tai Shui Tseng,23,intermediate,Cool_Clear,2,9.27,134.4,4.87,0.082,9.032,0.0268
+48,Tate's Cairn,Pak Tam Chung,60,beginner,Extreme_Heat,4,46.4,905.7,3.52,1.0,96.66,0.0739
+49,Sai Kung Sai Wan Road,Long Ke,24,beginner,Warm_Humid,3,21.54,381.2,4.22,0.496,29.305,0.0617
+50,Sheung Yiu,Tate's Cairn,28,intermediate,Cool_Clear,5,47.34,669.5,4.72,0.082,47.913,0.104
