@@ -287,7 +287,7 @@ button {
     height: 100%;
   }
 }
-/* Technical Term Tooltip (?) - Fixed Bottom Toast (Never Clipped) */
+/* Technical Term Tooltip (?) - Side Display */
 .info-tip {
   position: relative;
   display: inline-flex;
@@ -306,48 +306,33 @@ button {
   line-height: 1;
 }
 
-.info-tip:hover::after,
-.info-tip:focus::after {
-  content: attr(data-tip);
-  position: fixed;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(92vw, 360px);
-  padding: 12px 14px;
-  border-radius: 8px;
-  background: #020617;
-  color: #f8fafc;
-  border: 1px solid #38bdf8;
-  font-size: 0.82rem;
-  font-weight: 400;
-  line-height: 1.45;
-  text-align: left;
-  white-space: normal;
-  z-index: 99999;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
-  pointer-events: none;
-}
-
+/* Default: display to the RIGHT of the (?) icon */
 .info-tip:hover::after,
 .info-tip:focus::after {
   content: attr(data-tip);
   position: absolute;
-  bottom: 135%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 220px;
+  top: 50%;
+  left: 140%;
+  transform: translateY(-50%);
+  width: 230px;
   padding: 8px 10px;
   border-radius: 6px;
   background: #020617;
   color: #f8fafc;
   border: 1px solid #38bdf8;
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   font-weight: 400;
   line-height: 1.4;
   text-align: left;
   white-space: normal;
-  z-index: 9999;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  z-index: 99999;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
   pointer-events: none;
+}
+
+/* Right-edge metrics (UV Index, Avg METs, Latency): display to the LEFT of (?) */
+.metric:nth-child(3n) .info-tip:hover::after,
+.metric:nth-child(3n) .info-tip:focus::after {
+  left: auto;
+  right: 140%;
 }
