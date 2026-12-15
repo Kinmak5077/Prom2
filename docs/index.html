@@ -4,29 +4,111 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#10b981" />
+  <meta name="description" content="Smart Trail Radar: Offline-first personalized Sai Kung hiking route recommender with ergonomic METs modeling, HKO weather risk alerts, and nearby rest and resupply facilities." />
   <title>Smart Trail Radar – Sai Kung</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
+  <!-- Onboarding & Returning User Session Modal -->
+  <div id="onboardingModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalTitle">Welcome to Smart Trail Radar</h2>
+        <p id="modalSubtitle" class="modal-subtitle">Set your profile once to receive personalized, safe Sai Kung trail recommendations.</p>
+      </div>
+
+      <!-- Returning User Profile Summary -->
+      <div id="savedProfileBox" class="saved-profile-box hidden">
+        <div class="saved-profile-info">
+          <span class="saved-label">Saved Hiker Profile (Local IndexedDB)</span>
+          <strong id="savedProfileText">--</strong>
+        </div>
+        <button id="toggleEditProfileBtn" class="btn-small" type="button">Edit Profile</button>
+      </div>
+
+      <form id="onboardingForm">
+        <!-- Personal Profile Fields (Visible on first visit or when editing) -->
+        <div id="profileFieldsGroup">
+          <div class="row-2">
+            <div class="field-group">
+              <label for="modalAge">Age</label>
+              <input id="modalAge" type="number" min="15" max="85" value="30" required />
+            </div>
+            <div class="field-group">
+              <label for="modalWeight">Weight (kg)</label>
+              <input id="modalWeight" type="number" min="35" max="150" value="65" required />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="modalFitness">
+              Hiking Experience / Fitness Level
+              <span class="info-tip" tabindex="0" data-tip="METs (Metabolic Equivalent of Task): Measures physical exertion relative to resting (1 MET). Hiking typically ranges from 4 to 9+ METs depending on slope steepness.">?</span>
+            </label>
+            <select id="modalFitness">
+              <option value="beginner">Beginner – Casual Hiker (Safe METs ≤ 5.5)</option>
+              <option value="intermediate" selected>Intermediate – Regular Hiker (Safe METs ≤ 7.5)</option>
+              <option value="advanced">Advanced – Experienced Hiker (Safe METs ≤ 9.5)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Target Hiking Duration (Always prompted for current session) -->
+        <div class="field-group">
+          <label for="modalDuration" id="modalDurationLabel">Expected Hiking Duration (minutes)</label>
+          <input id="modalDuration" type="number" min="30" max="480" step="15" value="150" required />
+          <div class="duration-chips" aria-label="Quick duration presets">
+            <button type="button" class="chip-btn" data-mins="90">1.5 hrs (90m)</button>
+            <button type="button" class="chip-btn" data-mins="150">2.5 hrs (150m)</button>
+            <button type="button" class="chip-btn" data-mins="240">4 hrs (240m)</button>
+            <button type="button" class="chip-btn" data-mins="360">6 hrs (360m)</button>
+          </div>
+        </div>
+
+        <button id="modalSubmitBtn" class="btn-primary btn-full" type="submit">
+          Save &amp; View Recommended Trails
+        </button>
+
+        <p class="modal-privacy-note">
+          Privacy Notice: Stored locally on your device via IndexedDB only (PDPO/GDPR compliant).
+        </p>
+      </form>
+    </div>
+  </div>
+
   <header class="app-header">
     <div class="brand">
       <h1>Smart Trail Radar</h1>
       <span class="subtitle">Sai Kung Offline-First Ergonomic Routing</span>
     </div>
-    <div id="networkBadge" class="badge online">Online</div>
+    <div class="header-actions">
+      <div id="networkBadge" class="badge online">Online</div>
+      <button id="openProfileBtn" class="btn-small" type="button">Edit Profile</button>
+    </div>
   </header>
 
   <div id="alertBanner" class="alert-banner hidden"></div>
 
   <main class="layout">
     <aside class="control-panel">
+      <!-- Active User Profile Summary Bar -->
+      <section class="card profile-bar-card">
+        <div class="profile-bar">
+          <div>
+            <span class="profile-bar-label">Active Hiker Profile</span>
+            <strong id="activeProfileSummary">Loading profile...</strong>
+          </div>
+          <button id="gpsBtn" class="btn-secondary btn-compact" type="button">Track GPS</button>
+        </div>
+      </section>
+
       <!-- Weather Status Card -->
       <section class="card">
         <div class="card-header">
           <h2>
-            Weather & Risk Status
+            Weather &amp; Risk Status
             <span class="info-tip" tabindex="0" data-tip="HKO (Hong Kong Observatory): Official government meteorological open data for Sai Kung temperature, humidity, UV, and severe weather warnings.">?</span>
           </h2>
           <button id="syncWeatherBtn" class="btn-small" type="button">Sync HKO</button>
@@ -47,57 +129,30 @@
           <select id="weatherMode">
             <option value="live">Live / Cached HKO Data</option>
             <option value="extreme_heat">Simulate: Extreme Heat (34°C, WHOT)</option>
-            <option value="rainstorm">Simulate: Amber Rainstorm & Slip (WRAIN)</option>
+            <option value="rainstorm">Simulate: Amber Rainstorm &amp; Slip (WRAIN)</option>
           </select>
         </div>
       </section>
 
-      <!-- Route & User Profile Card -->
+      <!-- Auto-Recommended Trails Card (Top 1–2 Routes) -->
       <section class="card">
-        <h2>Personalized Route Planner</h2>
-
-        <div class="field-group">
-          <label for="startNode">Start Trailhead</label>
-          <select id="startNode"></select>
+        <div class="card-header">
+          <h2>
+            Recommended Trails for You
+            <span class="info-tip" tabindex="0" data-tip="Automatically selects 1–2 distinct Sai Kung routes matching your target duration, safe METs limit, and current weather risk.">?</span>
+          </h2>
+          <button id="changeDurationBtn" class="btn-small" type="button">Set Time</button>
         </div>
-
-        <div class="field-group">
-          <label for="goalNode">Destination (Reachable)</label>
-          <select id="goalNode"></select>
-        </div>
-
-        <div class="row-2">
-          <div class="field-group">
-            <label for="userAge">Age</label>
-            <input id="userAge" type="number" min="15" max="85" value="30" />
-          </div>
-          <div class="field-group">
-            <label for="userWeight">Weight (kg)</label>
-            <input id="userWeight" type="number" min="35" max="150" value="65" />
-          </div>
-        </div>
-
-        <div class="field-group">
-          <label for="userFitness">
-            Fitness Level
-            <span class="info-tip" tabindex="0" data-tip="METs (Metabolic Equivalent of Task): Measures physical exertion relative to resting (1 MET). Hiking typically ranges from 4 to 9+ METs depending on slope steepness.">?</span>
-          </label>
-          <select id="userFitness">
-            <option value="beginner">Beginner (Safe METs ≤ 5.5)</option>
-            <option value="intermediate" selected>Intermediate (Safe METs ≤ 7.5)</option>
-            <option value="advanced">Advanced (Safe METs ≤ 9.5)</option>
-          </select>
-        </div>
-
-        <div class="btn-row">
-          <button id="routeBtn" class="btn-primary" type="button">Find Optimal Route</button>
-          <button id="gpsBtn" class="btn-secondary" type="button">Track GPS</button>
+        <div id="recommendedList" class="recommended-list">
+          <p class="empty-hint">Calculating personalized trail matches...</p>
         </div>
       </section>
 
-      <!-- Route Results Card -->
+      <!-- Selected Route Detailed Analysis & Nearby POIs -->
       <section id="resultCard" class="card hidden">
-        <h2>Recommended Route Analysis</h2>
+        <div class="card-header">
+          <h2 id="resultCardTitle">Selected Route Analysis</h2>
+        </div>
         <div class="result-grid">
           <div class="metric"><span class="label">Distance</span><strong id="resDist">-- km</strong></div>
           <div class="metric"><span class="label">Est. Time</span><strong id="resTime">-- min</strong></div>
@@ -124,11 +179,70 @@
             <strong id="resLatency">-- ms</strong>
           </div>
         </div>
+
+        <!-- Nearby Rest & Resupply Facilities Box -->
+        <div class="poi-panel">
+          <div class="poi-panel-header">
+            <h3>Nearby Rest &amp; Resupply</h3>
+            <div class="poi-legend">
+              <span class="legend-item"><span class="legend-dot rest"></span>Rest (<span id="restCount">0</span>)</span>
+              <span class="legend-item"><span class="legend-dot resupply"></span>Resupply (<span id="resupplyCount">0</span>)</span>
+            </div>
+          </div>
+          <ul id="poiList" class="poi-list"></ul>
+        </div>
+
+        <h3 class="sub-heading">Trail Segments</h3>
         <ol id="segmentList" class="segment-list"></ol>
       </section>
 
+      <!-- Collapsible Manual Custom Route Planner -->
+      <details id="customPlannerDetails" class="card accordion-card">
+        <summary class="accordion-summary">
+          <span>Custom Route Planner (Manual Start &amp; Goal)</span>
+          <span class="accordion-chevron" aria-hidden="true">▾</span>
+        </summary>
+
+        <div class="accordion-body">
+          <div class="field-group">
+            <label for="startNode">Start Trailhead</label>
+            <select id="startNode"></select>
+          </div>
+
+          <div class="field-group">
+            <label for="goalNode">Destination (Reachable)</label>
+            <select id="goalNode"></select>
+          </div>
+
+          <div class="row-2">
+            <div class="field-group">
+              <label for="userAge">Age</label>
+              <input id="userAge" type="number" min="15" max="85" value="30" />
+            </div>
+            <div class="field-group">
+              <label for="userWeight">Weight (kg)</label>
+              <input id="userWeight" type="number" min="35" max="150" value="65" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="userFitness">
+              Fitness Level
+              <span class="info-tip" tabindex="0" data-tip="METs (Metabolic Equivalent of Task): Measures physical exertion relative to resting (1 MET). Hiking typically ranges from 4 to 9+ METs depending on slope steepness.">?</span>
+            </label>
+            <select id="userFitness">
+              <option value="beginner">Beginner (Safe METs ≤ 5.5)</option>
+              <option value="intermediate" selected>Intermediate (Safe METs ≤ 7.5)</option>
+              <option value="advanced">Advanced (Safe METs ≤ 9.5)</option>
+            </select>
+          </div>
+
+          <button id="routeBtn" class="btn-primary btn-full" type="button">Find Optimal Route</button>
+        </div>
+      </details>
+
       <footer class="disclaimer">
-        <strong>Privacy & Safety Notice:</strong> Personal biometrics are stored locally via IndexedDB only (PDPO/GDPR compliant). Route suggestions are advisory and exclude restricted conservation zones. Always verify local trail conditions.
+        <strong>Privacy &amp; Safety Notice:</strong> Personal biometrics are stored locally via IndexedDB only (PDPO/GDPR compliant). Route suggestions are advisory and exclude restricted conservation zones. Always verify local trail conditions.
       </footer>
     </aside>
 
